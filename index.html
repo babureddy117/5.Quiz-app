@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master - Test Your Knowledge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <!-- Start Screen -->
+    <div class="container" id="startScreen">
+        <div class="card glass">
+            <h1 class="title"> Quiz Master</h1>
+            <p class="subtitle">Test your knowledge and challenge yourself!</p>
+            
+            <div class="high-score">
+                <span>🏆 High Score: <span id="highScoreDisplay">0</span></span>
+            </div>
+
+            <div class="settings">
+                <div class="setting-group">
+                    <label>Select Category:</label>
+                    <select id="categorySelect" class="select-box">
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="general">General Knowledge</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label>Select Difficulty:</label>
+                    <select id="difficultySelect" class="select-box">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="startBtn">Start Quiz</button>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div class="container hidden" id="quizScreen">
+        <div class="card glass">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <span class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></span>
+                    <span class="timer" id="timer">⏱️ 15s</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+
+            <div class="quiz-body">
+                <h2 class="question" id="question">Question will appear here</h2>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+
+            <button class="btn btn-secondary hidden" id="nextBtn">Next Question →</button>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div class="container hidden" id="resultScreen">
+        <div class="card glass">
+            <h1 class="result-title">Quiz Completed! 🎉</h1>
+            
+            <div class="score-display">
+                <div class="score-circle">
+                    <svg width="200" height="200">
+                        <circle cx="100" cy="100" r="90" class="score-circle-bg"></circle>
+                        <circle cx="100" cy="100" r="90" class="score-circle-fill" id="scoreCircle"></circle>
+                    </svg>
+                    <div class="score-text">
+                        <span class="score-number" id="scoreNumber">0</span>
+                        <span class="score-total">/ <span id="totalScore">10</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-stats">
+                <div class="stat">
+                    <span class="stat-value" id="correctAnswers">0</span>
+                    <span class="stat-label">Correct</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="wrongAnswers">0</span>
+                    <span class="stat-label">Wrong</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="percentage">0%</span>
+                    <span class="stat-label">Score</span>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-primary" id="reviewBtn">Review Answers</button>
+                <button class="btn btn-secondary" id="restartBtn">Restart Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Screen -->
+    <div class="container hidden" id="reviewScreen">
+        <div class="card glass">
+            <h2 class="review-title">Answer Review</h2>
+            <div id="reviewContainer"></div>
+            <button class="btn btn-primary" id="backToResultBtn">Back to Results</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
